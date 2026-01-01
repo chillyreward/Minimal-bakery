@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Luxury | Timeless Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-section {
+            transition: all 0.3s ease;
+        }
+        
+        .product-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: #000;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function App() {
+            const [cartItems, setCartItems] = useState(0);
+            
+            const scrollToSection = (sectionId) => {
+                document.getElementById(sectionId).scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            };
+            
+            return (
+                <div className="min-h-screen flex flex-col">
+                    {/* Navigation */}
+                    <nav className="fixed w-full bg-white z-50 py-4 px-6 md:px-12 flex justify-between items-center border-b border-gray-100">
+                        <div className="text-xl font-light tracking-widest">MINIMALIST</div>
+                        
+                        <div className="hidden md:flex space-x-8">
+                            {['Stock Sale', 'Essentials', 'Menswear', 'Footwear'].map((item) => (
+                                <button 
+                                    key={item}
+                                    onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-'))}
+                                    className="nav-link text-sm font-light tracking-wide hover:text-gray-700"
+                                >
+                                    {item}
+                                </button>
+                            ))}
+                        </div>
+                        
+                        <div className="flex space-x-6">
+                            <button className="text-sm">
+                                <i className="fa-regular fa-user"></i>
+                            </button>
+                            <button className="text-sm relative">
+                                <i className="fa-regular fa-bag-shopping"></i>
+                                {cartItems > 0 && (
+                                    <span className="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                                        {cartItems}
+                                    </span>
+                                )}
+                            </button>
+                            
+                            {/* Mobile menu button */}
+                            <button className="md:hidden">
+                                <i className="fa-solid fa-bars"></i>
+                            </button>
+                        </div>
+                    </nav>
+                    
+                    {/* Hero Section */}
+                    <section className="hero-section h-screen flex items-center justify-center text-center text-white">
+                        <div className="px-6 max-w-3xl">
+                            <h1 className="text-4xl md:text-5xl font-light mb-6 tracking-wide">TIMELESS PIECES. REDUCED WITH INTENTION.</h1>
+                            <p className="text-lg mb-8 font-light">No restocks. Limited quantities of our signature designs.</p>
+                            <button 
+                                onClick={() => scrollToSection('stock-sale')}
+                                className="bg-white text-black px-8 py-3 text-sm tracking-wide hover:bg-gray-100 transition-colors"
+                            >
+                                SHOP NOW
+                            </button>
+                        </div>
+                    </section>
+                    
+                    {/* Stock Sale Section */}
+                    <section id="stock-sale" className="py-20 px-6 md:px-12 bg-gray-50">
+                        <div className="max-w-6xl mx-auto text-center mb-16">
+                            <h2 className="text-3xl font-light mb-4">Stock Sale</h2>
+                            <p className="text-gray-600 max-w-2xl mx-auto mb-8">Carefully selected pieces from our collection, offered for a limited time. Invest in quality that lasts.</p>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                                {[1, 2, 3].map((item) => (
+                                    <div key={item} className="product-section bg-white p-6">
+                                        <div className="h-64 bg-gray-200 mb-4 flex items-center justify-center">
+                                            <span className="text-gray-500">Product Image {item}</span>
+                                        </div>
+                                        <h3 className="font-light text-lg mb-2">Minimalist Sneaker</h3>
+                                        <p className="text-gray-600 text-sm mb-4">Classic design in premium leather</p>
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-lg">€199 <span className="line-through text-gray-400 text-sm">€259</span></span>
+                                            <button className="text-sm border border-black px-4 py-2 hover:bg-black hover:text-white transition-colors">
+                                                Add to Cart
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <button className="mt-16 border border-black px-8 py-3 text-sm tracking-wide hover:bg-black hover:text-white transition-colors">
+                                VIEW ALL SALE ITEMS
+                            </button>
+                        </div>
+                    </section>
+                    
+                    {/* Essentials Section */}
+                    <section id="essentials" className="py-20 px-6 md:px-12">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="text-center mb-16">
+                                <h2 className="text-3xl font-light mb-4">Wardrobe Essentials</h2>
+                                <p className="text-gray-600 max-w-2xl mx-auto">Curated pieces designed for lasting impact. Built to define your daily uniform.</p>
+                            </div>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <div className="h-96 bg-gray-100 flex items-center justify-center">
+                                        <span className="text-gray-500">Essentials Collection Image</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 className="text-2xl font-light mb-6">Designed for Everyday Wear</h3>
+                                    <p className="text-gray-600 mb-6">Our essentials collection focuses on versatile pieces that form the foundation of a considered wardrobe. Each item is crafted with attention to detail and designed to work seamlessly together.</p>
+                                    <p className="text-gray-600 mb-8">From premium cotton t-shirts to tailored trousers, these are investments in style that will serve you for years to come.</p>
+                                    <button className="border border-black px-8 py-3 text-sm tracking-wide hover:bg-black hover:text-white transition-colors">
+                                        EXPLORE ESSENTIALS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Menswear Section */}
+                    <section id="menswear" className="py-20 px-6 md:px-12 bg-gray-50">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <h2 className="text-3xl font-light mb-6">Menswear</h2>
+                                    <p className="text-gray-600 mb-6">At our design studio, we focus on the elements even the eye can't see, to build better. We create apparel but approach it as product design. This philosophy makes all the difference.</p>
+                                    <p className="text-gray-600 mb-8">Each garment is constructed with precision, using fabrics sourced for their quality and longevity. The result is clothing that feels right and performs perfectly, day after day.</p>
+                                    <button className="border border-black px-8 py-3 text-sm tracking-wide hover:bg-black hover:text-white transition-colors">
+                                        SHOP MENSWEAR
+                                    </button>
+                                </div>
+                                
+                                <div>
+                                    <div className="h-96 bg-gray-200 flex items-center justify-center">
+                                        <span className="text-gray-500">Menswear Collection Image</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Footwear Section */}
+                    <section id="footwear" className="py-20 px-6 md:px-12">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="text-center mb-16">
+                                <h2 className="text-3xl font-light mb-4">Footwear</h2>
+                                <p className="text-gray-600 max-w-2xl mx-auto">Our style never changes. It evolves. Continuously. Confident and comfortable, we introduce the etiquette of artisan shoe crafting to today's sneaker world.</p>
+                            </div>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                {[1, 2, 3].map((item) => (
+                                    <div key={item} className="product-section text-center">
+                                        <div className="h-64 bg-gray-100 mb-4 flex items-center justify-center">
+                                            <span className="text-gray-500">Sneaker Style {item}</span>
+                                        </div>
+                                        <h3 className="font-light text-lg mb-2">Minimalist Sneaker</h3>
+                                        <p className="text-gray-600 text-sm mb-4">Crafted from premium materials</p>
+                                        <button className="text-sm border border-black px-4 py-2 hover:bg-black hover:text-white transition-colors">
+                                            View Details
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                            
+                            <div className="text-center mt-16">
+                                <button className="border border-black px-8 py-3 text-sm tracking-wide hover:bg-black hover:text-white transition-colors">
+                                    BROWSE FOOTWEAR COLLECTION
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    {/* Footer */}
+                    <footer className="bg-black text-white py-16 px-6 md:px-12">
+                        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+                            <div>
+                                <h3 className="text-lg font-light mb-6 tracking-wide">ABOUT US</h3>
+                                <p className="text-gray-400 mb-6">We are a Dutch brand focused on creating timeless pieces with meticulous attention to detail. Our approach combines minimalist aesthetics with exceptional craftsmanship.</p>
+                                <p className="text-gray-400">Each product is designed in Amsterdam, with materials sourced from leading European suppliers.</p>
+                            </div>
+                            
+                            <div>
+                                <h3 className="text-lg font-light mb-6 tracking-wide">CUSTOMER SERVICE</h3>
+                                <ul className="space-y-3">
+                                    {['Shipping & Returns', 'Contact Us', 'FAQ', 'Size Guide', 'Store Locator'].map((item) => (
+                                        <li key={item}>
+                                            <a href="#" className="text-gray-400 hover:text-white transition-colors">{item}</a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h3 className="text-lg font-light mb-6 tracking-wide">CONNECT</h3>
+                                <p className="text-gray-400 mb-6">Subscribe to our newsletter for updates on new collections and exclusive offers.</p>
+                                
+                                <div className="flex mb-6">
+                                    <input 
+                                        type="email" 
+                                        placeholder="Your email address" 
+                                        className="bg-gray-800 px-4 py-3 text-sm w-full focus:outline-none focus:ring-1 focus:ring-white"
+                                    />
+                                    <button className="bg-white text-black px-4 py-3 text-sm hover:bg-gray-200 transition-colors">
+                                        Subscribe
+                                    </button>
+                                </div>
+                                
+                                <div className="flex space-x-4">
+                                    {['instagram', 'twitter', 'pinterest'].map((platform) => (
+                                        <a key={platform} href="#" className="text-gray-400 hover:text-white transition-colors">
+                                            <i className={`fa-brands fa-${platform} text-lg`}></i>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="max-w-6xl mx-auto mt-16 pt-8 border-t border-gray-800 text-center text-gray-400 text-sm">
+                            <p>© {new Date().getFullYear()} Minimalist Luxury. All rights reserved.</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>

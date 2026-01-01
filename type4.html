@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Minimal Collective – Quiet Luxury Essentials</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React & Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Optional Google font for refined sans-serif -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom neutral palette tweaks */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #fafafa;
+    }
+  </style>
+</head>
+
+<body class="bg-neutral-50 text-neutral-900">
+  <div id="root"></div>
+
+  <!-- React entry -->
+  <script type="text/babel">
+    // ---------- Components ----------
+    const Nav = () => (
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ul className="flex items-center justify-between h-16 text-sm font-medium">
+            <li className="flex space-x-8">
+              <a href="#stock" className="hover:text-neutral-500 transition">Stock Sale</a>
+              <a href="#essentials" className="hover:text-neutral-500 transition">Essentials</a>
+              <a href="#menswear" className="hover:text-neutral-500 transition">Menswear</a>
+              <a href="#footwear" className="hover:text-neutral-500 transition">Footwear</a>
+            </li>
+            <li className="flex space-x-6">
+              <a href="#cart" className="hover:text-neutral-500 transition">Cart (0)</a>
+              <a href="#account" className="hover:text-neutral-500 transition">Account</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    );
+
+    const Hero = () => (
+      <section id="stock" className="min-h-screen flex items-center justify-center bg-white">
+        <div className="text-center px-4 max-w-2xl">
+          <h1 className="text-4xl md:text-6xl font-semibold mb-4">Timeless Designs, Limited Stock</h1>
+          <p className="text-lg md:text-xl text-neutral-600 mb-8">
+            Curated essentials reduced with intention. Once they’re gone, they’re gone.
+          </p>
+          <a href="#essentials" className="inline-block bg-black text-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-neutral-800 transition">
+            Shop Now
+          </a>
+        </div>
+      </section>
+    );
+
+    const Section = ({ id, title, caption, cta }) => (
+      <section id={id} className="py-24 px-4">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-semibold mb-4">{title}</h2>
+            <p className="text-neutral-600 mb-6">{caption}</p>
+            <a href={`#${id}`} className="inline-block border border-neutral-900 text-neutral-900 px-6 py-2 text-sm uppercase tracking-wider hover:bg-neutral-900 hover:text-white transition">
+              {cta}
+            </a>
+          </div>
+          <div className="aspect-video bg-neutral-200 rounded-sm" />
+        </div>
+      </section>
+    );
+
+    const Footer = () => (
+      <footer className="bg-white border-t border-neutral-200 py-12">
+        <div className="max-w-7xl mx-auto px-4 md:grid md:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h3 className="font-semibold mb-2">About Us</h3>
+            <p className="text-neutral-600">
+              Rooted in Dutch minimalism, we craft pieces that outlive trends. Every stitch is considered, every fabric chosen for longevity.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-2">Customer Service</h3>
+            <ul className="space-y-1 text-neutral-600">
+              <li><a href="#shipping" className="hover:text-black transition">Shipping & Returns</a></li>
+              <li><a href="#contact" className="hover:text-black transition">Contact Us</a></li>
+              <li><a href="#faq" className="hover:text-black transition">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-2">Connect</h3>
+            <ul className="space-y-1 text-neutral-600">
+              <li><a href="#instagram" className="hover:text-black transition">Instagram</a></li>
+              <li><a href="#newsletter" className="hover:text-black transition">Newsletter</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    );
+
+    const App = () => (
+      <>
+        <Nav />
+        <Hero />
+        <Section
+          id="essentials"
+          title="Wardrobe Essentials"
+          caption="Versatile staples engineered for daily rotation. Built to endure, styled to last."
+          cta="Shop All"
+        />
+        <Section
+          id="menswear"
+          title="Elevated Menswear"
+          caption="Precision-cut silhouettes rendered in refined fabrics. Minimal in form, maximal in function."
+          cta="Shop Menswear"
+        />
+        <Section
+          id="footwear"
+          title="Artisan Footwear"
+          caption="Sneakers and shoes handcrafted in Europe, merging modern comfort with timeless craft."
+          cta="Shop Footwear"
+        />
+        <Footer />
+      </>
+    );
+
+    // ---------- Render ----------
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
